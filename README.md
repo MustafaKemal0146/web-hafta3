@@ -1,165 +1,92 @@
-<div align="center">
+# BEUBlog
+Modern, full-stack blog platformu. React frontend ve Node.js/Express backend ile gelistirilmis, Docker ile deploy edilmeye hazir bir uygulama.
 
-<pre>
-╔═══════════════════════════════════════════════════════════════════════════════╗
-║                                                                               ║
-║  ____  ______  __  ____   __               __                                ║
-║ / __ )/ ____/ / / / / /  / /   ____  ____ / /__                              ║
-║/ __  / __/   / / / / /  / /   / __ \/ __ `/ //_/                             ║
-║/ /_/ / /___  / /_/ / /__/ /___/ /_/ / /_/ / ,<                                ║
-║/_____/_____/  \____/_____/_____/\____/\__, /_/|_|                              ║
-║                                      /____/                                   ║
-║                                                                               ║
-║  "Modern Full-Stack Blog Platform"                                           ║
-║  React + Node.js/Express + MongoDB + Docker                                 ║
-║                                                                               ║
-║  Created by: Mustafa Kemal Cingil                                            ║
-║                                                                               ║
-╚═══════════════════════════════════════════════════════════════════════════════╝
-</pre>
-
-<strong>Modern, full-stack blog platformu - production deploy'a hazir.</strong>
-
-<br/><br/>
-
-[![React](https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=black)](#)
-[![Express](https://img.shields.io/badge/Express-5-black?style=for-the-badge&logo=express&logoColor=white)](#)
-[![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose-47A248?style=for-the-badge&logo=mongodb&logoColor=white)](#)
-[![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white)](#)
-
-</div>
-
-<br/>
-
----
-
-## Features
-
-| Feature | Description |
-|--------|-------------|
-| Authentication | JWT tabanli kayit, giris, profil ve parola guncelleme |
-| Authorization | Rol tabanli yetkilendirme (user/admin) |
-| Post Management | Blog yazisi olusturma, duzenleme, silme, moderasyon |
-| Rich Text | React Quill ile WYSIWYG editor |
-| Categories | Admin tarafindan kategori ekleme/silme |
-| Likes | Yazilar icin begeni/geri alma akisi |
-| Comments | Yorum ekleme/silme ve admin yorum durumu guncelleme |
-| Search & Filter | `q`, kategori, tarih, siralama, sayfalama destekli post listeleme |
-| Bookmarks | Kullaniciya ozel favori yazi kaydetme |
-| Notifications | Begeni/yorum temelli uygulama ici bildirimler |
-| Reading Stats | Post okunma sayisi ve yazi bazli istatistik endpointi |
-| SEO Fields | `seoTitle`, `seoDescription`, `seoKeywords`, `canonicalUrl`, `ogImage`, `noIndex` |
-| Media Upload | JPEG, PNG, GIF, WebP, SVG (max 10MB) |
-| UI/UX | Turkce arayuz + karanlik/aydinlik tema |
-
----
-
-## Tech Stack
+## Teknoloji Yigini
 
 ### Frontend
-- React 18 + Vite
-- React Router DOM
-- React Quill
-- Axios
-- Lucide React
+- **React 18** + **Vite** - Hizli gelistirme ve build
+- **React Router DOM** - SPA yonlendirme
+- **React Quill** - Zengin metin editoru (WYSIWYG)
+- **Axios** - HTTP istemcisi
+- **Lucide React** - Ikon kutuphanesi
 
 ### Backend
-- Node.js + Express 5
-- MongoDB + Mongoose
-- JWT
-- Multer
-- bcryptjs
+- **Node.js** + **Express 5** - REST API
+- **MongoDB** + **Mongoose** - Veritabani ve ODM
+- **JWT** - Kimlik dogrulama
+- **Multer** - Dosya yukleme
+- **bcryptjs** - Parola sifreleme
 
 ### DevOps
-- Docker + Docker Compose
-- Nginx
+- **Docker** + **Docker Compose** - Konteynerizasyon
+- **Nginx** - Frontend sunucu (production)
 
----
+## Hocanin Task Listesi (Tamamlandi)
 
-## Quick Start
+- [x] Kullanici kayit, giris ve profil yonetimi (JWT)
+- [x] Rol tabanli yetkilendirme (kullanici / admin)
+- [x] Blog yazisi olusturma, duzenleme, silme
+- [x] Zengin metin editoru ile icerik yazma
+- [x] Kategori sistemi (admin tarafindan yonetim)
+- [x] Yazi begenme sistemi
+- [x] Yazi moderasyonu (admin onay / askiya alma)
+- [x] Gorsel yukleme (JPEG, PNG, GIF, WebP, SVG - max 10MB)
+- [x] Karanlik / Aydinlik tema destegi
+- [x] Turkce arayuz
 
-### 1) Clone
+## Extra Yapilanlar (Tamamlandi)
 
+- [x] Yorum sistemi (yorum ekleme/silme, admin yorum durumu yonetimi)
+- [x] Gelismis arama + filtreleme + sayfalama (`q`, kategori, tarih, siralama, page/limit)
+- [x] Bookmark (favorilere ekleme/cikarma) sistemi
+- [x] Uygulama ici bildirimler (like/comment/moderasyon olaylari)
+- [x] Okunma sayisi ve yazi bazli istatistik endpointi
+- [x] SEO alanlari (`seoTitle`, `seoDescription`, `seoKeywords`, `canonicalUrl`, `ogImage`, `noIndex`)
+
+## Kurulum
+
+### Docker ile (Onerilen)
 ```bash
+# Repoyu klonla
 git clone https://github.com/MustafaKemal0146/web-hafta3.git
 cd web-hafta3
-```
 
-### 2) Docker ile Calistir (onerilen)
-
-```bash
+# JWT secret ayarla
 cp .env.example .env
+
+# Servisleri baslat
 docker compose up -d --build
 ```
 
-Uygulama adresleri:
-- Frontend: `http://localhost`
-- Backend API: `http://localhost:5000`
-- MongoDB: `localhost:27017`
+Uygulama su adreslerde calisir:
+- **Frontend:** http://localhost
+- **Backend API:** http://localhost:5000
+- **MongoDB:** localhost:27017
 
-### 3) Manuel Kurulum (opsiyonel)
+### Manuel Kurulum
 
-Backend:
+#### Backend
 ```bash
 cd backend
 npm install
-cp .env.example .env
+
+# .env dosyasi olustur
+echo "PORT=5000" > .env
+echo "MONGODB_URI=mongodb://localhost:27017/blogdb" >> .env
+echo "JWT_SECRET=guclu-bir-secret-key" >> .env
+echo "FRONTEND_ORIGIN=http://localhost:5173" >> .env
+
 npm run dev
 ```
 
-Frontend:
+#### Frontend
 ```bash
 cd frontend
 npm install
 npm run dev
 ```
 
----
-
-## API Overview
-
-### Auth
-- `POST /api/auth/register`
-- `POST /api/auth/login`
-- `GET /api/auth/me`
-- `PUT /api/auth/me/profile`
-- `PUT /api/auth/me/password`
-- `GET /api/auth/me/posts`
-- `GET /api/auth/me/bookmarks`
-- `PUT /api/auth/me/bookmarks/:postId` (toggle)
-
-### Posts
-- `GET /api/posts`
-- `POST /api/posts`
-- `GET /api/posts/by-slug/:slug`
-- `PUT /api/posts/:id`
-- `DELETE /api/posts/:id`
-- `PUT /api/posts/:id/like`
-- `PUT /api/posts/:id/status` (admin)
-- `GET /api/posts/:id/stats` (owner/admin)
-
-### Comments
-- `GET /api/comments/post/:postId`
-- `POST /api/comments/post/:postId`
-- `DELETE /api/comments/:id`
-- `PUT /api/comments/:id/status` (admin)
-
-### Notifications
-- `GET /api/notifications`
-- `PUT /api/notifications/:id/read`
-- `PUT /api/notifications/read-all`
-
-### Categories
-- `GET /api/categories`
-- `POST /api/categories` (admin)
-- `DELETE /api/categories/:id` (admin)
-
-### Upload
-- `POST /api/upload`
-
----
-
-## Project Structure
+## Proje Yapisi
 
 ```text
 web-hafta3/
@@ -167,40 +94,112 @@ web-hafta3/
 ├── backend/
 │   ├── server.js
 │   ├── middleware/
+│   │   └── auth.js
 │   ├── models/
+│   │   ├── User.js
+│   │   ├── Post.js
+│   │   ├── Category.js
+│   │   ├── Comment.js
+│   │   └── Notification.js
 │   ├── routes/
+│   │   ├── auth.js
+│   │   ├── posts.js
+│   │   ├── categories.js
+│   │   ├── comments.js
+│   │   ├── notifications.js
+│   │   └── upload.js
 │   ├── make-admin.js
 │   └── migrate-slugs.js
-├── frontend/
-│   └── src/
-│       ├── App.jsx
-│       ├── api.js
-│       ├── components/
-│       ├── context/
-│       └── pages/
-└── nginx/
-    └── default.conf
+└── frontend/
+    └── src/
+        ├── App.jsx
+        ├── api.js
+        ├── context/
+        │   ├── AuthContext.jsx
+        │   ├── ThemeContext.jsx
+        │   └── NotificationsContext.jsx
+        ├── components/
+        │   ├── Navbar.jsx
+        │   └── Footer.jsx
+        └── pages/
+            ├── Home.jsx
+            ├── CreatePost.jsx
+            ├── EditPost.jsx
+            ├── PostDetail.jsx
+            ├── Dashboard.jsx
+            ├── Login.jsx
+            └── Register.jsx
 ```
 
----
+## API Endpointleri
 
-## Environment Variables
+### Kimlik Dogrulama
+| Metot | Endpoint | Aciklama |
+|-------|----------|----------|
+| POST | `/api/auth/register` | Yeni kullanici kaydi |
+| POST | `/api/auth/login` | Giris yapma |
+| GET | `/api/auth/me` | Mevcut kullanici bilgisi |
+| PUT | `/api/auth/me/profile` | Profil guncelleme |
+| PUT | `/api/auth/me/password` | Parola degistirme |
+| GET | `/api/auth/me/posts` | Kullanicinin yazilari |
+| GET | `/api/auth/me/bookmarks` | Kullanicinin bookmark listesi |
+| PUT | `/api/auth/me/bookmarks/:postId` | Bookmark ekle/cikar (toggle) |
 
-| Variable | Description | Default |
-|----------|-------------|---------|
-| `PORT` | Backend port | `5000` |
+### Yazilar
+| Metot | Endpoint | Aciklama |
+|-------|----------|----------|
+| GET | `/api/posts` | Yazi listesi (arama/filtre/sayfalama) |
+| POST | `/api/posts` | Yeni yazi olustur |
+| GET | `/api/posts/by-slug/:slug` | Slug ile yazi getir |
+| PUT | `/api/posts/:id` | Yazi guncelle |
+| DELETE | `/api/posts/:id` | Yazi sil |
+| PUT | `/api/posts/:id/like` | Yaziyi begen |
+| PUT | `/api/posts/:id/status` | Yazi durumunu degistir (admin) |
+| GET | `/api/posts/:id/stats` | Yazi istatistiklerini getir (owner/admin) |
+
+### Yorumlar
+| Metot | Endpoint | Aciklama |
+|-------|----------|----------|
+| GET | `/api/comments/post/:postId` | Yazinin yorumlarini listele |
+| POST | `/api/comments/post/:postId` | Yaziya yorum ekle |
+| DELETE | `/api/comments/:id` | Yorum sil |
+| PUT | `/api/comments/:id/status` | Yorum durumu degistir (admin) |
+
+### Bildirimler
+| Metot | Endpoint | Aciklama |
+|-------|----------|----------|
+| GET | `/api/notifications` | Bildirimleri listele |
+| PUT | `/api/notifications/:id/read` | Bildirimi okundu yap |
+| PUT | `/api/notifications/read-all` | Tum bildirimleri okundu yap |
+
+### Kategoriler
+| Metot | Endpoint | Aciklama |
+|-------|----------|----------|
+| GET | `/api/categories` | Kategori listesi |
+| POST | `/api/categories` | Kategori olustur (admin) |
+| DELETE | `/api/categories/:id` | Kategori sil (admin) |
+
+### Dosya Yukleme
+| Metot | Endpoint | Aciklama |
+|-------|----------|----------|
+| POST | `/api/upload` | Gorsel yukle |
+
+## Yardimci Scriptler
+```bash
+# Bir kullaniciyi admin yap
+node backend/make-admin.js kullanici@mail.com
+
+# Mevcut yazilara slug ekle (migrasyon)
+node backend/migrate-slugs.js
+```
+
+## Ortam Degiskenleri
+| Degisken | Aciklama | Varsayilan |
+|----------|----------|------------|
+| `PORT` | Backend sunucu portu | `5000` |
 | `MONGODB_URI` | MongoDB baglanti adresi | `mongodb://localhost:27017/blogdb` |
-| `JWT_SECRET` | JWT imzalama anahtari | required |
+| `JWT_SECRET` | JWT token imzalama anahtari | zorunlu |
 | `FRONTEND_ORIGIN` | CORS izinli origin | `http://localhost` |
 
----
-
-## Author
-
-**Mustafa Kemal Cingil**
-
----
-
-## License
-
+## Lisans
 Bu proje egitim amacli gelistirilmistir.
